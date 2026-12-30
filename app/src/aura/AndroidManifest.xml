@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Android XR head tracking (ARCore for Jetpack XR, DeviceTrackingMode.SPATIAL). -->
+    <uses-permission android:name="android.permission.HEAD_TRACKING" />
+    <!-- Required by the Aura runtime for anchor persistence (Google's own anchors sample requests it). -->
+    <uses-permission android:name="android.permission.SCENE_UNDERSTANDING_COARSE" />
+
+    <application>
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".map.MapActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".unmapped.UnmappedNavigateActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".navigate.NavigateActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+
+        <!-- Debug: anchor persistence self-test, launched over adb. -->
+        <activity android:name=".xr.AnchorTestActivity" android:exported="true">
+            <!-- Google's anchor samples run in Full Space; Home Space panels may not get map persistence. -->
+            <property
+                android:name="android.window.PROPERTY_XR_ACTIVITY_START_MODE"
+                android:value="XR_ACTIVITY_START_MODE_FULL_SPACE_MANAGED" />
+        </activity>
+
+        <!-- Clew-style record/retrace prototype (kept for the Navigate work). -->
+        <activity android:name=".ClewActivity" android:exported="false" />
+    </application>
+</manifest>

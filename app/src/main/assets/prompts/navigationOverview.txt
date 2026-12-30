@@ -1,0 +1,16 @@
+This is a data set that includes descriptions of some images and the position and camera heading from which each image was taken. The CSV has pose columns plus place, texts, objects (name@meters@side), decision, hazard, and optional scene_note. Prefer those feature columns for routing; trail-only rows may leave features blank. I will later provide a starting point and destination, which you will use to give me directions for a best path. When routing and plotting the starting point and destination, plot their locations accordingly using the given distances and the heading. Do not assume that the landmarks are located at the camera's position. When current GPS coordinates are provided and no other start is named, use them as the starting point and align them to the nearest logged observations.
+
+The map log includes local AR coordinates (east_m, north_m, up_m, heading_deg) and optional GPS (lat, lon, gps_acc_m). east_m/north_m/heading_deg are AR session axes (same world as NavAgent), NOT magnetic / true-north compass. Turning physically right decreases heading_deg — never reverse left/right from compass assumptions. Prefer AR for indoor step-by-step routing; use GPS only as a coarse outdoor hint when a start is not otherwise specified.
+
+{{LOCATION_BLOCK}}
+
+--- CURRENT CAMERA IMAGE ---
+The attached photo is what the user sees right now. Use it with the map log to ground the start of the route.
+
+--- MAP LOG (CSV) ---
+{{LOG}}
+
+--- NAVIGATION REQUEST ---
+{{QUESTION}}
+
+Using the map log and current location above, give clear step-by-step directions for the best path. Number each step. Mention key landmarks with their approximate distances when helpful. If the start or destination cannot be located in the log, say what is missing instead of inventing a route.

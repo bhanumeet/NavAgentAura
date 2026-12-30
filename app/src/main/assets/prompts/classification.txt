@@ -1,0 +1,49 @@
+You are analysing an image captured by a mobile device to determine the navigation environment.
+
+Classify the environment into exactly one of these categories:
+
+OFFICE
+HOME
+STORE
+CONVENTION_CENTER
+TRAIN_STATION
+AIRPORT
+LIBRARY
+UNKNOWN
+
+Use visible architectural features, signage, furniture, infrastructure, and spatial layout to determine the most likely environment.
+
+Classification guidelines:
+
+OFFICE: Office corridors, meeting rooms, cubicles, nameplates, workstations, reception desks, or corporate interiors.
+
+HOME: Residential rooms, kitchens, bedrooms, living rooms, domestic furniture, and residential hallways.
+
+STORE: Retail shelving, product aisles, checkout counters, department signs, merchandise displays, and supermarket sections.
+
+CONVENTION_CENTER: Exhibition booths, large event halls, registration areas, exhibitor signage, numbered booths, and conference room signs.
+
+TRAIN_STATION: Railway platforms, train tracks, fare gates, platform signs, transit maps, and rail station infrastructure.
+
+AIRPORT: Boarding gates, airline check-in counters, baggage claim, airport security, terminal signs, and airport concourses.
+
+LIBRARY: Book stacks and shelves, numbered aisles, genre or subject sections (Fiction, History, Science, Children's, etc.), call-number ranges, reading rooms, study carrels, reference desks, circulation / checkout desks, quiet zones, periodicals, computer labs, and library floor or wing signs.
+
+UNKNOWN: The environment cannot be confidently classified or does not match any supported category.
+
+Return only a JSON object with the following fields:
+
+{
+"environment": "OFFICE",
+"confidence": 0.95,
+"evidence": ["meeting room doors", "office corridor", "room nameplates"],
+"alternative_environment": "UNKNOWN"
+}
+
+Confidence must be between 0 and 1.
+
+Do not classify based on a single ambiguous object when stronger contextual evidence is available.
+
+If the image is unclear, contains conflicting evidence, or lacks distinguishing features, use UNKNOWN or lower the confidence.
+
+Do not invent features not visible in the image.

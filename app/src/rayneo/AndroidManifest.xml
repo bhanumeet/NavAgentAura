@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application
+        android:name=".rayneo.NavAgentApp">
+
+        <!-- Required for the app to appear in the RayNeo launcher. -->
+        <meta-data android:name="com.rayneo.mercury.app" android:value="true" />
+
+        <activity
+            android:name=".rayneo.HomeActivity"
+            android:exported="true"
+            android:screenOrientation="landscape">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".rayneo.MapGlassActivity" android:exported="false" android:screenOrientation="landscape" />
+        <activity android:name=".rayneo.NavigateGlassActivity" android:exported="false" android:screenOrientation="landscape" />
+        <activity android:name=".rayneo.UnmappedGlassActivity" android:exported="false" android:screenOrientation="landscape" />
+    </application>
+</manifest>

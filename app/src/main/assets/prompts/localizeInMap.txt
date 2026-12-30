@@ -1,0 +1,21 @@
+You are localizing a person who wears camera glasses inside an indoor space that was mapped earlier. Each mapped row below is a photo position from that earlier walk, with its position in metres (east, north), the heading the camera faced, and what was seen there.
+
+--- MAPPED ROWS ---
+{{ROWS}}
+
+--- CURRENT PHOTO ---
+The attached photo is what the person's glasses see right now (about {{HFOV}} degrees wide).
+
+Task: decide which mapped row was taken from the position closest to where the current photo was taken. Compare distinctive things: signs, room numbers, text, doors, furniture, layout, wall and floor features. Ignore generic features that appear everywhere.
+
+Reply with ONLY one JSON object, no markdown:
+{
+  "row": the matching row number, or 0 if you cannot tell with reasonable confidence,
+  "confidence": number from 0 to 1,
+  "facing_offset_deg": signed degrees the current view is turned relative to the matched row's view (positive = turned right, negative = turned left, 180 = facing the opposite way),
+  "reason": one short sentence naming the landmarks that match
+}
+
+Rules:
+- Only choose a row when specific landmarks match. If the photo shows only a blank wall, floor, or something not in the rows, reply row 0.
+- Do not invent landmarks that are not visible.

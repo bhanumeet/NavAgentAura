@@ -1,0 +1,10 @@
+--- EARLIER OBSERVATIONS (Aura addition) ---
+Use these logs only to choose a better direction. Each row is a past camera pose with what was seen there (place, texts, objects as name@meters@side, decision, scene_note).
+
+THIS WALK (same AR session as the CURRENT USER LOCATION above, so coordinates are directly comparable; heading_deg uses the same axes):
+{{SESSION_LOG}}
+
+EARLIER WALKS (different AR sessions: their coordinates are NOT aligned with the current location. Use only the descriptions, e.g. which landmarks, signs, or rooms are near the requested place, to decide which way to go):
+{{PAST_LOGS}}
+
+If the destination appears in THIS WALK, steer back toward that pose. If it appears only in EARLIER WALKS, look in the photo for the landmarks or signs recorded near it and head that way.

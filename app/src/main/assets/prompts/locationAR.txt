@@ -1,0 +1,12 @@
+--- CURRENT USER LOCATION (AR LOCALIZED — PRIMARY) ---
+The phone has relocalized into the same AR world as the map log.
+Match these values directly to east_m / north_m / up_m / heading_deg in the CSV.
+These are AR session axes (same as NavAgent), NOT magnetic / true-north compass.
+Turning physically right decreases heading_deg. Do NOT reverse left/right from compass assumptions.
+Do NOT rely on GPS for indoor position when AR is localized.
+east_m: {{EAST_M}}
+north_m: {{NORTH_M}}
+up_m: {{UP_M}}
+heading_deg: {{HEADING_DEG}}
+pitch_deg: {{PITCH_DEG}}
+{{GPS_LINE}}

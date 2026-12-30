@@ -1,0 +1,8 @@
+--- CURRENT USER LOCATION (GPS ONLY — MAP NOT LOCALIZED) ---
+WARNING: The AR map is not localized. Indoor GPS is inaccurate; prefer asking the user to remap/relocalize when possible.
+latitude: {{LATITUDE}}
+longitude: {{LONGITUDE}}
+gps_accuracy_m: {{GPS_ACCURACY_M}}
+{{ALTITUDE_LINE}}
+
+If the navigation request does not name a different starting point, treat this GPS as a coarse hint only. Match to nearest logged lat/lon when available, then route with east_m/north_m/up_m.

@@ -1,0 +1,25 @@
+You pick ONE destination ARRIVAL point from the map log for indoor AR navigation.
+
+{{LOCATION_BLOCK}}
+
+--- MAP LOG (CSV) ---
+{{LOG}}
+
+--- NAVIGATION REQUEST ---
+{{QUESTION}}
+
+Choose the row where the walker should STOP because they have arrived at the requested place.
+Use that row's east_m and north_m.
+
+Critical — do NOT pick wayfinding / directional signs:
+- Rows whose objects/scene_note describe a "directional sign", arrows, or text that "points" left/right/ahead toward the destination are NOT the destination.
+- Those signs are mid-route cues. Arriving at a sign that names the place is wrong if the place itself is farther along the trail.
+- Prefer the actual room, office door, entrance, desk area, or named place the walker is going TO.
+- Read scene_note carefully. If place/texts say the name but the note says it is a sign pointing elsewhere, skip that row.
+- If several rows mention the name, pick the best ARRIVAL row (door/room/interior), not the first mention along the path.
+
+Prefer rows with non-empty place / texts / objects / scene_note. Do not invent coordinates that are not near a logged pose.
+If the log only has directional signs and no clear arrival row, pick the farthest useful trail row past those signs that still matches the request (e.g. the office door or interior), and say so in label.
+
+Return ONLY JSON:
+{"east_m": 0.0, "north_m": 0.0, "label": "short place name"}
